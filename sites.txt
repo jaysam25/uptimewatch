@@ -1,0 +1,6 @@
+https://www.google.com
+https://github.com
+https://www.microsoft.com
+https://www.wikipedia.org
+https://example.com
+https://nonexistent-uptimewatch-test.invalid
