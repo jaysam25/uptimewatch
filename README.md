@@ -45,6 +45,31 @@ requirements.txt
 .gitignore
 README.md
 
+
+
+
+## Docker Usage
+
+Build the Docker image:
+
+docker build -t uptimewatch:week2 .
+
+Run the container with persistent logging:
+
+docker run --rm -v "$(pwd)/results:/app/results" uptimewatch:week2
+
+## Persistent Results
+
+Monitoring results are saved to:
+
+results/uptime.log
+
+The Docker bind mount ensures logs remain available after the container exits.
+
+View the latest results:
+
+tail -n 6 results/uptime.log
+
 ## Author
 
 John Samu
