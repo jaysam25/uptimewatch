@@ -1,35 +1,42 @@
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import requests
 
+# Configure log file
+log_file = Path("results/uptime.log")
+log_file.parent.mkdir(parents=True, exist_ok=True)
 
-# Read websites from sites.txt
+# Read websites
 sites = Path("sites.txt").read_text().splitlines()
 
-# Print table headings
+# Display headings
 print(f"{'WEBSITE':<45} {'STATUS':<10} {'CODE':<10} {'TIME (ms)':<10}")
 print("-" * 80)
 
-# Track whether any website is down
 any_down = False
 
-# Check each website
 for site in sites:
     try:
         response = requests.get(site, timeout=5)
 
-        # Determine website status
         if response.status_code < 400:
             status = "UP"
         else:
             status = "DOWN"
             any_down = True
 
-        # Convert response time to milliseconds
         response_time = round(response.elapsed.total_seconds() * 1000)
 
-        # Display result
+        # Save result to log
+        with log_file.open("a") as log:
+            log.write(
+                f"{datetime.now().isoformat()} | "
+                f"{site} | {status} | "
+                f"{response.status_code} | {response_time} ms\n"
+            )
+
         print(
             f"{site:<45} "
             f"{status:<10} "
@@ -38,8 +45,14 @@ for site in sites:
         )
 
     except requests.exceptions.RequestException:
-        # Handle connection errors and timeouts
         any_down = True
+
+        # Save connection failure to log
+        with log_file.open("a") as log:
+            log.write(
+                f"{datetime.now().isoformat()} | "
+                f"{site} | DOWN | ERROR | -\n"
+            )
 
         print(
             f"{site:<45} "
@@ -48,5 +61,4 @@ for site in sites:
             f"{'-':<10}"
         )
 
-# Return exit code 1 if any website is down, otherwise 0
 sys.exit(1 if any_down else 0)

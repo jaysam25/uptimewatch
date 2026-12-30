@@ -12,3 +12,9 @@ __pycache__/
 .vscode/
 
 .venv/
+# Generated monitoring results
+results/
+
+# Local backup files
+*.backup
+*.logging-backup
